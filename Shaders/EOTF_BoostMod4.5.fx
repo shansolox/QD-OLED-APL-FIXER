@@ -1,5 +1,5 @@
 /*
-    EOTF Boost v9.5.1
+    EOTF Boost v9.6.0
     Calibrated for 3rd gen QD-OLEDS TB400/P1000
 
     Applies a scene-uniform HDR gain from a measured 1D APL compensation table.
