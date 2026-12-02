@@ -4,7 +4,9 @@ Second version made for Aorus FO32U/2/2P QD-OLED based on approximated and aggre
 
 19/07/26 - 3.0 Update to rolling full frame method by mspeedo, values adjusted for TB400/Peak1000 OLEDs. Minor fixes and changes. Merged FO32 and regular into a single shader, further updates will be based on this.
 
-27/11/26 - 4.0 Clamp highlight detail recovery to [origPQ, ceilingPQ] to fix roll-off boundary discontinuity, while preserving values for Peak 1000 panels. New smoothing behavior. Versions before 3.0 are considered deprecated and will be removed shortly.  
+27/11/26 - 4.0 Clamp highlight detail recovery to [origPQ, ceilingPQ] to fix roll-off boundary discontinuity, while preserving values for Peak 1000 panels. New highlight recovery smoothing behavior. Versions before 3.0 are considered deprecated and will be removed shortly.
+
+03/12/26 - 4.5 Re-enabled color preserving boost limit slider. 100% = on and fixed soft knee of 0.85 (similar to checkbox), lower values scale limit only, linearly. Added a near-black toe/lift function. Use only when shadows or black levels appear crushed.
 
 # EOTF Boost for QD-OLED
 
