@@ -1,12 +1,12 @@
-This is a modified fork of **mspeedo** shader for G8 G85SB (should work for other 3rd gen TB400 QDs in Peak1000) to include color preserving boost slider. EOTF_BoostMod1.5.
-
-Second version made for Aorus FO32U/2/2P QD-OLED based on approximated and aggregated values from TFT review. Ramped down from high values. Based on F03/4 firmware, newer firmware may not behave identically. This should be somewhat accurate if your Windows Calibration Tool clips at 1080 nits. EOTF_BoostMod1.5_FO32.
+This is a modified fork of **mspeedo** shader for the MSI X36, with values for 3RD gen QDs or Peak1000 Oleds.
 
 19/07/26 - 3.0 Update to rolling full frame method by mspeedo, values adjusted for TB400/Peak1000 OLEDs. Minor fixes and changes. Merged FO32 and regular into a single shader, further updates will be based on this.
 
 27/11/26 - 4.0 Clamp highlight detail recovery to [origPQ, ceilingPQ] to fix roll-off boundary discontinuity, while preserving values for Peak 1000 panels. New highlight recovery smoothing behavior. Versions before 3.0 are considered deprecated and will be removed shortly.
 
 03/12/26 - 4.5 Re-enabled color preserving boost limit slider. 100% = on and fixed soft knee of 0.85 (similar to checkbox), lower values scale limit only, linearly. Added a near-black toe/lift function. Use only when shadows or black levels appear crushed.
+
+08/12/26 - 5.0 Fixed color preserving boost slider and near black lift not working. Added fixes and updates based on mspeedo's version, including neural sharpening pass and frame-gen motion smoothing as well as optimization passes for GPU workload. 4.5 is considered bugged and will be removed.
 
 # EOTF Boost for QD-OLED
 
