@@ -8,9 +8,21 @@ This is a modified fork of **mspeedo** shader for the MSI X36, with values for 3
 
 08/12/26 - 5.0 Fixed color preserving boost slider and near black lift not working. Added fixes and updates based on mspeedo's version, including neural sharpening pass and frame-gen motion smoothing as well as optimization passes for GPU workload. 4.5 is considered bugged and will be removed.
 
+# Updates, quick explanations and changelogs
+
+- 3.0 onwards uses a rolling full phase algorithm. 
+- Near black lift should be left off unless you experience black crush in a specific game. Start with 1-2 nits range and use small values for boost.
+- Color preserving toggle/slider : Limits boost to prevent over/under saturation at high APL and boost levels. Use a fixed soft knee of 0.85 but intensity/threshold can be adjusted with the slider. 100% is default.
+- Updated to 20 anchor points from 10 with interpolated data. Accuracy might not be perfect due to testing methodology differences, panel variances and interpolation.
+- Highlight detail recovery : Use if you notice loss of detail when using higher boost values, keep measurement rate at 0hz for most cases, higher rates mean more cycles per second and can lead to extra gpu overhead. Increase if you notice flickering or sharp transitions when enabled.
+- The original author recommends using peak brightness as a starting point for reference nits, however I found better results when using full field max luminance as the reference nits. This should be 240-260 nits for most 3rd gen QD OLEDs in their Peak1000 mode. You can also use a lower value to get the gamma boost at lower APLs, experiment with your own values, however I don't recommend going below your paper white (usually 203 nits for HDR). Use less boost for lower reference nits values - see below.
+- Per APL-Boost is now on by default and is recommended for finer control over the boost curve.
+  
+-*Upcoming update will add a separate mode specifically for F032U2/P based on TFT centrals review data in HDR with APL Stabilize set to high (Peak 1000 mode in F04 and earlier firmware).
+
 # EOTF Boost for QD-OLED
 
-This shader is based on the original [QD-OLED-APL-FIXER](https://github.com/DespairArdor/QD-OLED-APL-FIXER) project by **DespairArdor**.
+This shader is based on the (https://github.com/mspeedo/QD-OLED-APL-FIXER) fork by **mspeedo**, which is based on the original [QD-OLED-APL-FIXER](https://github.com/DespairArdor/QD-OLED-APL-FIXER) project by **DespairArdor**.
 
 This fork is VIBECODED.
 
@@ -42,22 +54,18 @@ The shader includes built-in measured brightness data for this monitor, includin
 - **15% window:** 408 nits
 - **10% window:** 465 nits
 
-It also includes built-in APL compensation points from **3% to 50% APL**.
+It also includes built-in APL compensation points from **3% to 50% APL** and interpolated measurements to 100% based on TFT central review data of the Aorus F032U2P.
 
 ## Recommended starting settings
 
-These are the default settings in this release and are a good place to start:
+These are the default settings in this release and are a good place to start (v5.0):
 
 - **APL Input Mode:** PQ Decoded Normalized
-- **APL_DECODE_SIZE:** 32
-- **APL Reference White (nits):** 1000
-- **APL Trigger:** 0.00
-- **Max APL Boost Strength:** 0.4
+- **APL Reference White (nits):** 250
+- **Max APL Boost Strength:** 0.25
 - **Boost roll off end:** 1000
 - **BT.2390 roll off shape:** 1.25
-- **Shadow Protection Floor:** 1.0
-- **APL Smoothing Time (s):** 0.25
-- **Saturation Compensation:** 1.0
+- **APL Smoothing Time (s):** 0.50
 
 ## Shader controls guide
 
@@ -69,29 +77,13 @@ Choose how the shader reads HDR brightness.
 
 For most users, leave this on **PQ Decoded Normalized**.
 
-### APL_DECODE_SIZE
-Controls how many points the shader checks to estimate overall screen brightness.
-
-- **Higher value** = more stable result
-- **Lower value** = a little lighter to run, but less stable
-
-Default **32** is a good choice.
-
 ### APL Reference White (nits)
 Controls how the shader judges overall scene brightness. 
 
 - **Higher value** = boost feels more conservative
 - **Lower value** = boost feels more aggressive
 
-Default **1000** is the intended starting point for this shader.
-
-### APL Trigger
-Controls when the shader starts kicking in.
-
-- **Lower value** = boost starts earlier
-- **Higher value** = boost waits for brighter scenes
-
-Default is **0.00**, so the effect can work across the full range.
+Default **250** is the intended starting point for this shader.
 
 ### Max APL Boost Strength
 This is the main strength slider.
@@ -119,12 +111,6 @@ Controls how softly or strongly bright highlights are compressed near the top en
 
 Default **1.25** is a good balanced setting.
 
-### Shadow Protection Floor
-Controls how much of the boost is allowed into darker parts of the image.
-
-- **Higher value** = more full-image boosting
-- **Lower value** = more protection for dark areas
-
 Lower it if dark scenes start looking too lifted.
 
 ### APL Smoothing Time (s)
@@ -135,14 +121,6 @@ Controls how quickly the shader reacts when scene brightness changes.
 
 A higher value can help reduce visible brightness flicker caused by the shader when scenes change quickly.
 
-### Saturation Compensation
-Adjusts color intensity after brightness is boosted.
-
-- **1.0** = neutral
-- **Higher value** = stronger color
-- **Lower value** = less color intensity
-
-Leave it at **1.0** unless colors look too weak or too strong after boosting.
 
 ### scRGB Signal Reference (nits)
 Only matters if you use **scRGB Normalized** mode.
@@ -163,7 +141,6 @@ It does **not** change the shader effect itself.
 
 - Want a stronger effect? Increase **Max APL Boost Strength**
 - Highlights look wrong? Check **BT.2390 roll off shape** first
-- Shadows look too lifted? Lower **Shadow Protection Floor**
 - Image brightness changes feel too twitchy or flickery? Increase **APL Smoothing Time**
 
 ## Using measurements from another monitor
@@ -243,7 +220,7 @@ It can show:
 
 ## Final note
 
-This shader is designed for **QD-OLED Peak 1000 / High Brightness mode**, and this specific preset is modeled around the specific monitor.
+This shader is designed for **QD-OLED Peak 1000 / High Brightness mode**, and this specific preset is modeled around the specific monitor and interpolated for 20 anchor points.
 
 It is not meant as a one-size-fits-all HDR preset, but it can be adapted for other displays if you have matching measured APL data.
 
