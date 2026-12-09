@@ -15,7 +15,6 @@ This is a modified fork of **mspeedo** shader for the MSI X36, with values for 3
 - Color preserving toggle/slider : Limits boost to prevent over/under saturation at high APL and boost levels. Use a fixed soft knee of 0.85 but intensity/threshold can be adjusted with the slider. 100% is default.
 - Updated to 20 anchor points from 10 with interpolated data. Accuracy might not be perfect due to testing methodology differences, panel variances and interpolation.
 - Highlight detail recovery : Use if you notice loss of detail when using higher boost values, keep measurement rate at 0hz for most cases, higher rates mean more cycles per second and can lead to extra gpu overhead. Increase if you notice flickering or sharp transitions when enabled.
-- The original author recommends using peak brightness as a starting point for reference nits, however I found better results when using full field max luminance as the reference nits. This should be 240-260 nits for most 3rd gen QD OLEDs in their Peak1000 mode. You can also use a lower value to get the gamma boost at lower APLs, experiment with your own values, however I don't recommend going below your paper white (usually 203 nits for HDR). Use less boost for lower reference nits values - see below.
 - Per APL-Boost is now on by default and is recommended for finer control over the boost curve.
   
 -*Upcoming update will add a separate mode specifically for F032U2/P based on TFT centrals review data in HDR with APL Stabilize set to high (Peak 1000 mode in F04 and earlier firmware).
@@ -61,8 +60,8 @@ It also includes built-in APL compensation points from **3% to 50% APL** and int
 These are the default settings in this release and are a good place to start (v5.0):
 
 - **APL Input Mode:** PQ Decoded Normalized
-- **APL Reference White (nits):** 250
-- **Max APL Boost Strength:** 0.25
+- **APL Reference White (nits):** 1000
+- **Max APL Boost Strength:** 0.40
 - **Boost roll off end:** 1000
 - **BT.2390 roll off shape:** 1.25
 - **APL Smoothing Time (s):** 0.50
