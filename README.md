@@ -1,4 +1,5 @@
-This is a modified fork of **mspeedo** shader for the MSI X36, with values for 3RD gen QDs or Peak1000 Oleds.
+This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to the MSI X36, with values for 3rd gen QDs or Peak1000 Oleds, using his original lut and data for the G8. Additional selection for the F032 series is available based on data from TFT centrals review (based on F04 and earlier with HDR mode and APL Stabilize set to High i.e. Peak1000. 
+
 
 19/07/26 - 3.0 Update to rolling full frame method by mspeedo, values adjusted for TB400/Peak1000 OLEDs. Minor fixes and changes. Merged FO32 and regular into a single shader, further updates will be based on this.
 
@@ -59,7 +60,7 @@ It also includes built-in APL compensation points from **3% to 50% APL** and int
 
 These are the default settings in this release and are a good place to start (v5.0):
 
-- **APL Input Mode:** PQ Decoded Normalized
+- **APL Input Mode:** Auto
 - **APL Reference White (nits):** 1000
 - **Max APL Boost Strength:** 0.40
 - **Boost roll off end:** 1000
@@ -71,10 +72,11 @@ These are the default settings in this release and are a good place to start (v5
 ### APL Input Mode
 Choose how the shader reads HDR brightness.
 
+- **Auto** = lets shader read pipeline and determine automatically
 - **PQ Decoded Normalized** = correct for most HDR setups
 - **scRGB Normalized** = only use this if your HDR pipeline is scRGB
 
-For most users, leave this on **PQ Decoded Normalized**.
+For most users, leave this on **Auto**.
 
 ### APL Reference White (nits)
 Controls how the shader judges overall scene brightness. 
@@ -82,7 +84,7 @@ Controls how the shader judges overall scene brightness.
 - **Higher value** = boost feels more conservative
 - **Lower value** = boost feels more aggressive
 
-Default **250** is the intended starting point for this shader.
+Default **1000** is the intended starting point for this shader.
 
 ### Max APL Boost Strength
 This is the main strength slider.
