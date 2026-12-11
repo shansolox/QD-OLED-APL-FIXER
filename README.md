@@ -13,7 +13,7 @@ This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to t
 
 11/12/26 - 5.8 added F032 table, various fixes and changes (see below).
 
-12/12/26 5.8.1 lowered decay of low-apl boost to cutoff point.
+12/12/26 - 5.8.1 lowered decay of low-apl boost to cutoff point.
 
 # Updates, quick explanations and changelogs
 
