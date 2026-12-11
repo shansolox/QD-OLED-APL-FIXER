@@ -9,7 +9,7 @@ This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to t
 
 03/12/26 - 4.5 Re-enabled color preserving boost limit slider. 100% = on and fixed soft knee of 0.85 (similar to checkbox), lower values scale limit only, linearly. Added a near-black toe/lift function. Use only when shadows or black levels appear crushed. Near-Black Lift: raise it to about 1–2 nits on a dark scene. You should see shadows lift while pure black stays black.
 
-08/12/26 - 5.0 Fixed color preserving boost slider and near black lift not working. Added fixes and updates based on mspeedo's version, including neural sharpening pass and frame-gen motion smoothing as well as optimization passes for GPU workload. 4.5 is considered bugged and will be removed.'
+08/12/26 - 5.0 Fixed color preserving boost slider and near black lift not working. Added fixes and updates based on mspeedo's version, including neural sharpening pass and frame-gen motion smoothing as well as optimization passes for GPU workload. 4.5 is considered bugged and will be removed.
 
 11/12/26 - 5.8 added F032 table, various fixes and changes (see below).
 
