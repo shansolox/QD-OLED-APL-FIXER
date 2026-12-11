@@ -21,9 +21,6 @@ This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to t
 - Color preserving toggle/slider : Limits boost to prevent over/under saturation at high APL and boost levels. Use a fixed soft knee of 0.85 but intensity/threshold can be adjusted with the slider. 100% is default.
 - Highlight detail recovery : Use if you notice loss of detail when using higher boost values, keep measurement rate at 0hz for most cases, higher rates mean more cycles per second and can lead to extra gpu overhead. Increase if you notice flickering or sharp transitions when enabled.
 - Per-APL boost strength is on by default, with re-tuned values that are slightly overbright without undertracking. The global slider is used only when per-APL is off.
-  APL	3%	5%	7%	10%	14%	18%	22%	25%	35%	50%
-  5.0	0.40	0.80	0.90	0.80	0.65	0.54	0.50	0.50	0.50	0.50
-  5.8	0.30	0.50	0.55	0.50	0.45	0.40	0.38	0.36	0.34	0.34
 - Cleaner UI. A collapsed Advanced group now holds the technical settings, and tooltips are on by default.
 - Compensation Freeze is disabled by default (0). Increase slider to select freeze point.
 - APL Measurement Rate goes up to 360 with no upper clamp in the shader.
