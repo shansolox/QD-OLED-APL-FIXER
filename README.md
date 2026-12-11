@@ -1,3 +1,5 @@
+**FORK SPECIFIC**
+
 This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to the MSI X36, with values for 3rd gen QDs or Peak1000 Oleds, using his original lut and data for the G8. Additional selection for the F032 series is available based on data from TFT centrals review (based on F04 and earlier with HDR mode and APL Stabilize set to High i.e. Peak1000. 
 
 
@@ -7,18 +9,30 @@ This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to t
 
 03/12/26 - 4.5 Re-enabled color preserving boost limit slider. 100% = on and fixed soft knee of 0.85 (similar to checkbox), lower values scale limit only, linearly. Added a near-black toe/lift function. Use only when shadows or black levels appear crushed. Near-Black Lift: raise it to about 1–2 nits on a dark scene. You should see shadows lift while pure black stays black.
 
-08/12/26 - 5.0 Fixed color preserving boost slider and near black lift not working. Added fixes and updates based on mspeedo's version, including neural sharpening pass and frame-gen motion smoothing as well as optimization passes for GPU workload. 4.5 is considered bugged and will be removed.
+08/12/26 - 5.0 Fixed color preserving boost slider and near black lift not working. Added fixes and updates based on mspeedo's version, including neural sharpening pass and frame-gen motion smoothing as well as optimization passes for GPU workload. 4.5 is considered bugged and will be removed.'
+
+11/12/26 - 5.8 added F032 table, various fixes and changes (see below).
 
 # Updates, quick explanations and changelogs
 
 - 3.0 onwards uses a rolling full phase algorithm. 
-- Near black lift should be left off unless you experience black crush in a specific game. Start with 1-2 nits range and use small values for boost.
 - Color preserving toggle/slider : Limits boost to prevent over/under saturation at high APL and boost levels. Use a fixed soft knee of 0.85 but intensity/threshold can be adjusted with the slider. 100% is default.
-- Updated to 20 anchor points from 10 with interpolated data. Accuracy might not be perfect due to testing methodology differences, panel variances and interpolation.
 - Highlight detail recovery : Use if you notice loss of detail when using higher boost values, keep measurement rate at 0hz for most cases, higher rates mean more cycles per second and can lead to extra gpu overhead. Increase if you notice flickering or sharp transitions when enabled.
-- Per APL-Boost is now on by default and is recommended for finer control over the boost curve.
-  
--*Upcoming update will add a separate mode specifically for F032U2/P based on TFT centrals review data in HDR with APL Stabilize set to high (Peak 1000 mode in F04 and earlier firmware).
+- Per-APL boost strength is on by default, with re-tuned values that are slightly overbright without undertracking. The global slider is used only when per-APL is off.
+  APL	3%	5%	7%	10%	14%	18%	22%	25%	35%	50%
+  5.0	0.40	0.80	0.90	0.80	0.65	0.54	0.50	0.50	0.50	0.50
+  5.8	0.30	0.50	0.55	0.50	0.45	0.40	0.38	0.36	0.34	0.34
+- Cleaner UI. A collapsed Advanced group now holds the technical settings, and tooltips are on by default.
+- Compensation Freeze is disabled by default (0). Increase slider to select freeze point.
+- APL Measurement Rate goes up to 360 with no upper clamp in the shader.
+- Selectable compensation table. A new dropdown offers two 20-anchor tables:
+- Measured + Derived (Default): the original 10 measured anchors (3–50% APL) from the G8 85SB, extended to 100% with interpolation and a derived full-field point.
+- FO32: built from review window readings for the FO32U2P, FO32U2 and FO32 (experimental)
+* Accuracy may vary due to testing methodology, panel variances and interpolation/extrapolation margins.
+- Experimental APL metric. A preprocessor define, APL_METRIC_MODE, selects Luma (the default), RGB Mean, or a MaxRGB + Mean blend with a weight slider. The OSD shows the active metric when it isn't Luma.
+- Experimental lifts. Low-APL Lift and Near-Black Lift are available through preprocessor defines and are off by default.
+* Near black lift should be left off unless you experience black crush in a specific game. Start with 1-2 nits range and use small values for boost.
+
 
 # EOTF Boost for QD-OLED
 
