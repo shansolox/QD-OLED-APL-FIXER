@@ -1,6 +1,6 @@
 **FORK SPECIFIC**
 
-This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to the MSI X36, with values for 3rd gen QDs or Peak1000 Oleds, using his original lut and data for the G8. Additional selection for the F032 series is available based on data from TFT centrals review (based on F04 and earlier with HDR mode and APL Stabilize set to High i.e. Peak1000. 
+This is a modified fork of **mspeedo** shader for the G8 G85SB then updated to the MSI X36, with values for 3rd gen QDs or Peak1000 Oleds, using his original lut and data for the G8. Additional selection for the F032 series is available based on data from TFT centrals review (based on F04 and earlier with HDR mode and APL Stabilize set to High i.e. Peak1000). 
 
 
 19/07/26 - 3.0 Update to rolling full frame method by mspeedo, values adjusted for TB400/Peak1000 OLEDs. Minor fixes and changes. Merged FO32 and regular into a single shader, further updates will be based on this.
